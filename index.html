@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlucoseGuard Senior</title>
+  <meta name="description" content="Web app preventiva para adultos mayores con diabetes tipo 2." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div class="background-grid"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="GlucoseGuard Senior">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-core"></span>
+          <span class="brand-orbit orbit-one"></span>
+          <span class="brand-orbit orbit-two"></span>
+        </span>
+        <span>
+          <strong>GlucoseGuard</strong>
+          <small>Senior</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#acerca">Acerca de</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#riesgo">Riesgo diario</a>
+        <a href="#comida">Comida</a>
+        <a href="#cuidador">Cuidador</a>
+        <a href="#reporte">Reporte</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-dot"></span>
+        Herramienta educativa de apoyo. No reemplaza a un médico.
+      </div>
+    </aside>
+
+    <main id="inicio" class="content">
+      <header class="topbar landing-top">
+        <div class="hero-badge">
+          <span></span>
+          Plataforma inteligente para cuidado diario
+        </div>
+      </header>
+
+      <section class="landing-hero">
+        <div class="landing-copy">
+          <p class="kicker">GlucoseGuard Senior</p>
+          <h1 class="headline-effect">Convierte datos diarios en decisiones claras para el cuidado de la diabetes.</h1>
+          <p class="intro">
+            Una plataforma web para adultos mayores y cuidadores que calcula un puntaje
+            de riesgo, explica qué factores influyeron y prepara un resumen útil para consulta médica.
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-button" href="#riesgo">Calcular riesgo diario</a>
+            <a class="secondary-button" href="#comida">Analizar comida</a>
+          </div>
+
+          <div class="trust-row">
+            <div>
+              <strong>0–100</strong>
+              <span>Puntaje de riesgo</span>
+            </div>
+            <div>
+              <strong>Explicable</strong>
+              <span>Razones visibles</span>
+            </div>
+            <div>
+              <strong>PDF</strong>
+              <span>Reporte para consulta</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-visual">
+          <div class="phone-card product-card">
+            <div class="phone-header">
+              <span></span>
+              Registro de hoy
+            </div>
+
+            <div class="score-widget">
+              <div>
+                <p>Riesgo estimado</p>
+                <h2 id="miniScore">--</h2>
+              </div>
+              <div class="mini-ring" id="miniRing"></div>
+            </div>
+
+            <div class="signal-list">
+              <div>
+                <span class="signal green"></span>
+                Glucosa registrada
+              </div>
+              <div>
+                <span class="signal amber"></span>
+                Comida registrada
+              </div>
+              <div>
+                <span class="signal red"></span>
+                Recordatorio de medicación
+              </div>
+            </div>
+
+            <div class="mini-advice">
+              <strong id="miniStatus">Puntaje diario</strong>
+              <p id="miniText">Completa el registro para ver una recomendación segura.</p>
+            </div>
+          </div>
+
+          <div class="floating-card card-one">
+            <span>Cuidador</span>
+            <strong>Mensaje listo para copiar</strong>
+          </div>
+
+          <div class="floating-card card-two">
+            <span>Médico</span>
+            <strong>Reporte imprimible</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="purpose-section">
+        <div class="section-heading compact-heading">
+          <p class="label">¿Para qué sirve?</p>
+          <h2>Un flujo simple para pasar de datos a acción.</h2>
+        </div>
+
+        <div class="purpose-grid reveal-grid">
+          <article>
+            <div class="purpose-icon">1</div>
+            <h3>Calcula el riesgo del día</h3>
+            <p>Resume glucosa, comida, medicación y síntomas en un puntaje claro.</p>
+          </article>
+          <article>
+            <div class="purpose-icon">2</div>
+            <h3>Explica qué influyó</h3>
+            <p>Presenta las razones del resultado de forma simple y transparente.</p>
+          </article>
+          <article>
+            <div class="purpose-icon">3</div>
+            <h3>Conecta con el cuidador</h3>
+            <p>Crea un mensaje breve para acompañamiento familiar.</p>
+          </article>
+          <article>
+            <div class="purpose-icon">4</div>
+            <h3>Prepara la cita médica</h3>
+            <p>Organiza la información relevante antes de la consulta.</p>
+          </article>
+        </div>
+      </section>
+
+
+      <section id="acerca" class="section about-section">
+        <div class="section-heading">
+          <p class="label">Acerca de la página</p>
+          <h2 class="title-effect">Diseñada para hacer el autocuidado más claro, simple y accionable.</h2>
+          <p>
+            GlucoseGuard Senior no busca reemplazar una consulta médica. Su propósito es organizar
+            información diaria que muchas veces queda dispersa y convertirla en señales fáciles de
+            entender para el paciente, el cuidador y el médico.
+          </p>
+        </div>
+
+        <div class="about-layout">
+          <article class="about-main card">
+            <div class="about-tag">Propósito</div>
+            <h3>De registros aislados a una decisión concreta.</h3>
+            <p>
+              Un adulto mayor puede tener glucosa elevada, comer menos, dormir mal o tomar tarde
+              su medicación. Cada dato por separado puede parecer pequeño, pero juntos pueden indicar
+              que ese día necesita más atención. La página ayuda a conectar esos puntos.
+            </p>
+          </article>
+
+          <div class="about-grid">
+            <article class="about-card">
+              <span>01</span>
+              <h3>Entrada simple</h3>
+              <p>El usuario registra solo datos esenciales del día, como glucosa, comida, sueño y síntomas.</p>
+            </article>
+
+            <article class="about-card">
+              <span>02</span>
+              <h3>Resultado explicable</h3>
+              <p>El sistema no solo muestra un número: también explica qué factores influyeron más.</p>
+            </article>
+
+            <article class="about-card">
+              <span>03</span>
+              <h3>Apoyo familiar</h3>
+              <p>El modo cuidador convierte el resultado en un mensaje breve y fácil de compartir.</p>
+            </article>
+
+            <article class="about-card">
+              <span>04</span>
+              <h3>Consulta mejor preparada</h3>
+              <p>El reporte resume datos y preguntas útiles para conversar con un profesional de salud.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="perfil" class="section">
+        <div class="section-heading">
+          <p class="label">Paso 1</p>
+          <h2>Perfil del paciente</h2>
+          <p>
+            Datos básicos para personalizar el puntaje y las alertas.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="form-grid">
+            <label>
+              Nombre del paciente
+              <input id="patientName" type="text" value="Paciente demo" />
+            </label>
+
+            <label>
+              Edad
+              <input id="age" type="number" min="40" max="110" value="72" />
+            </label>
+
+            <label>
+              Tipo de tratamiento
+              <select id="treatment">
+                <option value="metformin">Metformina u oral común</option>
+                <option value="insulin">Insulina</option>
+                <option value="sulfonylurea">Sulfonilurea</option>
+                <option value="mixed">Varios medicamentos</option>
+                <option value="unknown">No sabe</option>
+              </select>
+            </label>
+
+            <label>
+              Acompañamiento
+              <select id="living">
+                <option value="family">Vive con familia</option>
+                <option value="alone">Vive solo</option>
+                <option value="partial">Cuidador parcial</option>
+              </select>
+            </label>
+
+            <label>
+              Dificultades de memoria o visión
+              <select id="access">
+                <option value="none">No reporta</option>
+                <option value="vision">Visión reducida</option>
+                <option value="memory">Olvidos frecuentes</option>
+                <option value="both">Visión reducida y olvidos</option>
+              </select>
+            </label>
+
+            <label>
+              Rango objetivo indicado por el médico
+              <select id="target">
+                <option value="standard">Rango estándar</option>
+                <option value="strict">Más estricto</option>
+                <option value="relaxed">Más flexible</option>
+                <option value="unknown">No sabe</option>
+              </select>
+              <small>Importante para el reporte médico.</small>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section id="riesgo" class="section">
+        <div class="section-heading">
+          <p class="label">Paso 2</p>
+          <h2>Puntaje diario de riesgo</h2>
+          <p>
+            Puntaje de 0 a 100 que resume el estado del día. No diagnostica:
+            solo ayuda a decidir cuándo observar más de cerca.
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <form class="card" id="riskForm">
+            <div class="subheading">
+              <h3>Registro del día</h3>
+              <p>
+                Selecciona lo más relevante del día.
+              </p>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                Glucosa en ayunas (mg/dL)
+                <input id="fasting" type="number" min="40" max="500" value="138" />
+              </label>
+
+              <label>
+                Glucosa 2h después de comer
+                <input id="postMeal" type="number" min="40" max="500" value="196" />
+              </label>
+
+              <label>
+                Glucosa antes de dormir
+                <input id="bedtime" type="number" min="40" max="500" value="178" />
+              </label>
+
+              <label>
+                Medicación hoy
+                <select id="medicine">
+                  <option value="ontime">Tomada a tiempo</option>
+                  <option value="late">Tomada tarde</option>
+                  <option value="missed">Olvidada</option>
+                  <option value="double">Doble dosis por error</option>
+                  <option value="unknown">No sabe / no recuerda</option>
+                </select>
+              </label>
+
+              <label>
+                Patrón de comida
+                <select id="mealPattern">
+                  <option value="normal">Comió normal</option>
+                  <option value="less">Comió menos de lo normal</option>
+                  <option value="skipped">Saltó una comida</option>
+                  <option value="heavy">Comida registrada</option>
+                  <option value="sugary">Tomó bebida azucarada</option>
+                </select>
+              </label>
+
+              <label>
+                Actividad física
+                <select id="activity">
+                  <option value="normal">Normal</option>
+                  <option value="high">Más de lo normal</option>
+                  <option value="low">Menos de lo normal</option>
+                  <option value="none">No caminó</option>
+                </select>
+              </label>
+
+              <label>
+                Sueño
+                <select id="sleep">
+                  <option value="good">Durmió bien</option>
+                  <option value="regular">Regular</option>
+                  <option value="bad">Durmió mal</option>
+                  <option value="verybad">Casi no durmió</option>
+                </select>
+              </label>
+
+              <label>
+                Estado emocional
+                <select id="stress">
+                  <option value="low">Tranquilo</option>
+                  <option value="medium">Preocupado</option>
+                  <option value="high">Muy estresado</option>
+                  <option value="confused">Confundido</option>
+                </select>
+              </label>
+
+              <label>
+                Hidratación
+                <select id="hydration">
+                  <option value="normal">Normal</option>
+                  <option value="low">Tomó poca agua</option>
+                  <option value="thirst">Mucha sed</option>
+                </select>
+                <small>Útil si hay sed intensa.</small>
+              </label>
+
+              <label>
+                Enfermedad o infección
+                <select id="sick">
+                  <option value="no">No</option>
+                  <option value="mild">Malestar leve</option>
+                  <option value="yes">Fiebre, vómitos, diarrea o infección</option>
+                </select>
+                <small>Puede alterar la glucosa.</small>
+              </label>
+
+              <label>
+                Presión arterial
+                <select id="pressure">
+                  <option value="unknown">No registrada</option>
+                  <option value="normal">Normal</option>
+                  <option value="high">Alta</option>
+                  <option value="low">Baja</option>
+                </select>
+              </label>
+
+              <label>
+                Revisión de pies
+                <select id="feet">
+                  <option value="ok">Sin heridas visibles</option>
+                  <option value="notchecked">No revisó</option>
+                  <option value="redness">Enrojecimiento o hinchazón</option>
+                  <option value="wound">Herida, ampolla o secreción</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="symptom-box">
+              <legend>Síntomas</legend>
+              <label><input type="checkbox" value="mareo"> Mareo</label>
+              <label><input type="checkbox" value="sudor frío"> Sudor frío</label>
+              <label><input type="checkbox" value="temblor"> Temblor</label>
+              <label><input type="checkbox" value="debilidad"> Debilidad</label>
+              <label><input type="checkbox" value="visión borrosa"> Visión borrosa</label>
+              <label><input type="checkbox" value="sed intensa"> Sed intensa</label>
+              <label><input type="checkbox" value="confusión"> Confusión</label>
+            </fieldset>
+
+            <button type="button" class="primary-button full" onclick="calculateRisk()">Calcular riesgo diario</button>
+          </form>
+
+          <aside class="result-panel" id="riskResult">
+            <div class="status-pill" id="statusPill">Esperando datos</div>
+            <div class="big-score" id="riskScore">--</div>
+            <h3 id="riskTitle">Completa el registro</h3>
+            <p id="riskAdvice">El sistema mostrará el nivel de riesgo y una recomendación segura.</p>
+
+            <div class="bar">
+              <span id="riskBar"></span>
+            </div>
+
+            <div class="result-block">
+              <h4>Factores principales</h4>
+              <p class="hint">La app muestra por qué subió el score para evitar una “caja negra”.</p>
+              <ul id="riskReasons"></ul>
+            </div>
+
+            <div class="result-block">
+              <h4>Acción sugerida</h4>
+              <p id="safeAction">Aún no hay acción sugerida.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="comida" class="section">
+        <div class="section-heading">
+          <p class="label">Paso 3</p>
+          <h2>Calculadora de comida</h2>
+          <p>
+            Analiza comidas reales y propone ajustes simples sin calcular dosis médicas.
+          </p>
+        </div>
+
+        <div class="split-layout reverse">
+          <div class="card">
+            <div class="subheading">
+              <h3>Analizar plato</h3>
+              <p>
+                Escribe la comida como la diría un paciente.
+              </p>
+            </div>
+
+            <label>
+              Comida principal
+              <textarea id="foodInput" rows="5">arroz con pollo, papa y chicha morada</textarea>
+            </label>
+
+            <div class="form-grid compact">
+              <label>
+                Tamaño de porción
+                <select id="portion">
+                  <option value="small">Pequeña</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="large">Grande</option>
+                </select>
+              </label>
+
+              <label>
+                Momento del día
+                <select id="mealTime">
+                  <option value="breakfast">Desayuno</option>
+                  <option value="lunch" selected>Almuerzo</option>
+                  <option value="dinner">Cena</option>
+                  <option value="snack">Snack</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="button" class="primary-button full" onclick="analyzeFood()">Analizar impacto</button>
+          </div>
+
+          <aside class="result-panel" id="foodResult">
+            <div class="status-pill neutral">Calculadora de comida</div>
+            <h3 id="foodLevel">Impacto pendiente</h3>
+            <p id="foodSummary">El análisis aparecerá aquí.</p>
+
+            <div class="result-block">
+              <h4>Detectado en la comida</h4>
+              <p class="hint">Esto ayuda al paciente a entender qué parte del plato podría afectar más.</p>
+              <ul id="foodDetected"></ul>
+            </div>
+
+            <div class="result-block">
+              <h4>Mejor alternativa</h4>
+              <ul id="foodTips"></ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="cuidador" class="section">
+        <div class="section-heading">
+          <p class="label">Paso 4</p>
+          <h2>Modo cuidador</h2>
+          <p>
+            Convierte el puntaje en un mensaje claro para familiares o acompañantes.
+          </p>
+        </div>
+
+        <div class="care-grid">
+          <article class="care-card">
+            <span class="care-icon stable"></span>
+            <h3>Día estable</h3>
+            <p>Guardar registro, mantener rutina y repetir control si corresponde.</p>
+          </article>
+
+          <article class="care-card">
+            <span class="care-icon watch"></span>
+            <h3>Día de cuidado</h3>
+            <p>Confirmar comida, medicación y revisar glucosa más tarde.</p>
+          </article>
+
+          <article class="care-card">
+            <span class="care-icon alert"></span>
+            <h3>Día de alerta</h3>
+            <p>Avisar al cuidador, observar síntomas y seguir el plan médico.</p>
+          </article>
+        </div>
+
+        <div class="card caregiver-message">
+          <div>
+            <p class="label">Mensaje generado</p>
+            <h3 id="caregiverTitle">Aún no hay alerta</h3>
+            <p id="caregiverText">Calcula el riesgo diario para generar un mensaje para el cuidador.</p>
+          </div>
+          <button type="button" class="secondary-button" onclick="copyCaregiverMessage()">Copiar mensaje</button>
+        </div>
+      </section>
+
+      <section id="reporte" class="section">
+        <div class="section-heading">
+          <p class="label">Paso 5</p>
+          <h2>Reporte para consulta médica</h2>
+          <p>
+            Resume los datos del día en un formato útil para consulta médica.
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <div class="card">
+            <div class="subheading">
+              <h3>Notas de la semana</h3>
+              <p>
+                Agrega detalles que el formulario no capturó.
+              </p>
+            </div>
+
+            <label>
+              Observaciones
+              <textarea id="notes" rows="7" placeholder="Ejemplo: olvidó la medicina dos veces, tuvo sed intensa el lunes, caminó más el miércoles..."></textarea>
+            </label>
+
+            <button type="button" class="primary-button full" onclick="generateReport()">Generar reporte</button>
+            <button type="button" class="secondary-button full" onclick="window.print()">Imprimir / guardar como PDF</button>
+          </div>
+
+          <article class="report-card" id="medicalReport">
+            <h3>Resumen médico semanal</h3>
+            <p class="muted">Genera un reporte después de calcular el riesgo diario.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <strong>GlucoseGuard Senior</strong>
+        <p>
+          Prototipo educativo para un passion project. No brinda diagnóstico, no recomienda dosis,
+          no reemplaza a un profesional de salud y no debe usarse en emergencias.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Mensaje copiado</div>
+  <script src="script.js"></script>
+</body>
+</html>
